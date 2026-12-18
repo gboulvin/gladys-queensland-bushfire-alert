@@ -4,78 +4,171 @@
   "name": "Queensland Bushfire Alert",
   "description": {
     "en": "Nearby Queensland bushfire alerts: number of alerts and details",
-    "fr": "Intégration Queensland Bushfire Alert pour Gladys Assistant.",
-    "de": "Queensland Bushfire Alert-Integration für Gladys Assistant.",
-    "es": "Integración de Queensland Bushfire Alert para Gladys Assistant."
+    "fr": "Alertes de feux de brousse du Queensland à proximité : nombre et détails",
+    "de": "Buschfeuer-Warnungen in Queensland in Ihrer Nähe: Anzahl und Details",
+    "es": "Alertas de incendios forestales de Queensland cercanas: número y detalles"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-queensland-bushfire-alert:1.0.0",
-  "gladys_version": ">=5.1.0",
+  "gladys_version": ">=5.3.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-queensland-bushfire-alert/main/cover.png",
   "categories": ["environment"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Reads the public QFES bushfire alerts feed. Enter your position and the radius to watch. No account, no API key.",
+        "fr": "Lit le flux public des alertes de feux du QFES. Indiquez votre position et le rayon à surveiller. Pas de compte, pas de clé d'API.",
+        "de": "Liest den öffentlichen QFES-Buschfeuer-Feed. Geben Sie Ihre Position und den Radius an. Kein Konto, kein API-Schlüssel.",
+        "es": "Lee el feed público de alertas de incendios del QFES. Indique su posición y el radio. Sin cuenta ni clave de API."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://www.qfes.qld.gov.au/",
+          "label": {
+            "en": "QFES website",
+            "fr": "Site du QFES",
+            "de": "QFES-Website",
+            "es": "Sitio del QFES"
+          }
         }
       ]
     },
     {
       "key": "latitude",
       "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "label": {
+        "en": "Latitude",
+        "fr": "Latitude",
+        "de": "Breitengrad",
+        "es": "Latitud"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
+      "description": {
+        "en": "Latitude of the place to watch.",
+        "fr": "Latitude du lieu à surveiller.",
+        "de": "Breitengrad des überwachten Ortes.",
+        "es": "Latitud del lugar a vigilar."
+      },
+      "placeholder": {
+        "en": "e.g. -27.4698",
+        "fr": "ex. -27.4698",
+        "de": "z. B. -27.4698",
+        "es": "p. ej. -27.4698"
+      },
       "required": true,
-      "default": 48.8566,
+      "default": -27.4698,
       "min": -90,
       "max": 90
     },
     {
       "key": "longitude",
       "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+      "label": {
+        "en": "Longitude",
+        "fr": "Longitude",
+        "de": "Längengrad",
+        "es": "Longitud"
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
+      "description": {
+        "en": "Longitude of the place to watch.",
+        "fr": "Longitude du lieu à surveiller.",
+        "de": "Längengrad des überwachten Ortes.",
+        "es": "Longitud del lugar a vigilar."
+      },
+      "placeholder": {
+        "en": "e.g. 153.0251",
+        "fr": "ex. 153.0251",
+        "de": "z. B. 153.0251",
+        "es": "p. ej. 153.0251"
+      },
       "required": true,
-      "default": 2.3522,
+      "default": 153.0251,
       "min": -180,
       "max": 180
     },
     {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
+      "key": "radius_km",
+      "type": "number",
+      "label": {
+        "en": "Radius (km)",
+        "fr": "Rayon (km)",
+        "de": "Radius (km)",
+        "es": "Radio (km)"
+      },
+      "description": {
+        "en": "Alerts farther than this are ignored.",
+        "fr": "Les alertes plus éloignées sont ignorées.",
+        "de": "Weiter entfernte Warnungen werden ignoriert.",
+        "es": "Las alertas más lejanas se ignoran."
+      },
       "required": false,
-      "default": "celsius",
+      "default": 20,
+      "min": 1,
+      "max": 2000
+    },
+    {
+      "key": "min_level",
+      "type": "select",
+      "label": {
+        "en": "Minimum warning level",
+        "fr": "Niveau d'alerte minimum",
+        "de": "Mindest-Warnstufe",
+        "es": "Nivel de alerta mínimo"
+      },
+      "required": false,
+      "default": "advice",
       "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
+        {
+          "value": "advice",
+          "label": {
+            "en": "Advice",
+            "fr": "Avis",
+            "de": "Hinweis",
+            "es": "Aviso"
+          }
+        },
+        {
+          "value": "watch_and_act",
+          "label": {
+            "en": "Watch and Act",
+            "fr": "Surveiller et agir",
+            "de": "Beobachten und handeln",
+            "es": "Vigilar y actuar"
+          }
+        },
+        {
+          "value": "emergency_warning",
+          "label": {
+            "en": "Emergency Warning",
+            "fr": "Alerte d'urgence",
+            "de": "Notfallwarnung",
+            "es": "Alerta de emergencia"
+          }
+        }
       ]
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often the feed is read, in seconds (one minute minimum).",
+        "fr": "Fréquence de lecture du flux, en secondes (une minute minimum).",
+        "de": "Wie oft der Feed gelesen wird, in Sekunden (mindestens eine Minute).",
+        "es": "Frecuencia de lectura del feed, en segundos (mínimo un minuto)."
       },
       "required": false,
       "default": 300,
@@ -85,95 +178,175 @@
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_feed",
+      "label": {
+        "en": "Test the alerts feed",
+        "fr": "Tester le flux d'alertes",
+        "de": "Alarm-Feed testen",
+        "es": "Probar el feed de alertas"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "new_bushfire_alert",
+      "label": {
+        "en": "New bushfire alert nearby",
+        "fr": "Nouvelle alerte de feu à proximité",
+        "de": "Neue Buschfeuer-Warnung in der Nähe",
+        "es": "Nueva alerta de incendio cercana"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "A new alert appeared within your radius.",
+        "fr": "Une nouvelle alerte est apparue dans votre rayon.",
+        "de": "Eine neue Warnung im gewählten Radius.",
+        "es": "Apareció una nueva alerta dentro de su radio."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
+          "label": {
+            "en": "Device",
+            "fr": "Appareil",
+            "de": "Gerät",
+            "es": "Dispositivo"
+          }
         },
         {
-          "key": "target",
+          "key": "category",
           "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
+          "label": {
+            "en": "Warning level",
+            "fr": "Niveau d'alerte",
+            "de": "Warnstufe",
+            "es": "Nivel de alerta"
+          },
           "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
+            {
+              "value": "advice",
+              "label": {
+                "en": "Advice",
+                "fr": "Avis",
+                "de": "Hinweis",
+                "es": "Aviso"
+              }
+            },
+            {
+              "value": "watch_and_act",
+              "label": {
+                "en": "Watch and Act",
+                "fr": "Surveiller et agir",
+                "de": "Beobachten und handeln",
+                "es": "Vigilar y actuar"
+              }
+            },
+            {
+              "value": "emergency_warning",
+              "label": {
+                "en": "Emergency Warning",
+                "fr": "Alerte d'urgence",
+                "de": "Notfallwarnung",
+                "es": "Alerta de emergencia"
+              }
+            }
           ]
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "title",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Title",
+            "fr": "Titre",
+            "de": "Titel",
+            "es": "Título"
+          }
+        },
+        {
+          "key": "warning_level",
+          "type": "string",
+          "label": {
+            "en": "Warning level",
+            "fr": "Niveau d'alerte",
+            "de": "Warnstufe",
+            "es": "Nivel de alerta"
+          }
+        },
+        {
+          "key": "distance_km",
+          "type": "number",
+          "label": {
+            "en": "Distance (km)",
+            "fr": "Distance (km)",
+            "de": "Entfernung (km)",
+            "es": "Distancia (km)"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "refresh_alerts",
+      "label": {
+        "en": "Refresh bushfire alerts",
+        "fr": "Actualiser les alertes de feux",
+        "de": "Buschfeuer-Warnungen aktualisieren",
+        "es": "Actualizar alertas de incendios"
       },
-      "timeout_seconds": 15,
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ],
+      "description": {
+        "en": "Read the feed now and update the sensors.",
+        "fr": "Lit le flux maintenant et met à jour les capteurs.",
+        "de": "Liest den Feed jetzt und aktualisiert die Sensoren.",
+        "es": "Lee el feed ahora y actualiza los sensores."
+      },
+      "timeout_seconds": 30,
       "outputs": [
         {
-          "key": "signalled",
-          "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "key": "count",
+          "type": "number",
+          "label": {
+            "en": "Alerts nearby",
+            "fr": "Alertes proches",
+            "de": "Warnungen in der Nähe",
+            "es": "Alertas cercanas"
+          }
+        },
+        {
+          "key": "nearest_km",
+          "type": "number",
+          "label": {
+            "en": "Nearest (km, -1 if none)",
+            "fr": "Plus proche (km, -1 si aucune)",
+            "de": "Nächste (km, -1 wenn keine)",
+            "es": "Más cercana (km, -1 si ninguna)"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "bushfire_status",
+      "label": {
+        "en": "Bushfire alerts",
+        "fr": "Alertes de feux",
+        "de": "Buschfeuer-Warnungen",
+        "es": "Alertas de incendios"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Number of nearby alerts, the closest ones and a refresh button.",
+        "fr": "Nombre d'alertes proches, les plus proches et un bouton d'actualisation.",
+        "de": "Anzahl naher Warnungen, die nächsten und eine Aktualisieren-Taste.",
+        "es": "Número de alertas cercanas, las más próximas y un botón de actualizar."
+      },
+      "icon": "alert-triangle",
+      "action_timeout_seconds": 30
     }
-  ]
+  ],
+  "countries": ["AU"]
 }

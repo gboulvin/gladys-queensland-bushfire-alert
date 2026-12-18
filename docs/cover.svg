@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 534" width="800" height="534">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7a1f0e"/>
+      <stop offset="1" stop-color="#e8641b"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="534" fill="url(#sky)"/>
+  <path d="M0 440 Q200 380 400 430 T800 410 V534 H0Z" fill="#2b1409"/>
+  <path d="M400 70 C470 140 500 190 480 250 C520 225 535 190 530 160 C590 230 585 330 520 365 C490 382 450 388 400 388 C340 388 305 372 285 340 C255 295 275 235 320 205 C320 235 335 250 350 255 C335 190 360 120 400 70Z" fill="#ffb02e"/>
+  <path d="M400 190 C440 235 455 270 440 305 C432 325 418 335 400 335 C380 335 365 322 362 300 C358 270 375 235 400 190Z" fill="#fff1b8"/>
+  <text x="400" y="472" font-family="DejaVu Sans, Arial, sans-serif" font-size="54" font-weight="700" fill="#ffffff" text-anchor="middle">Queensland Bushfire Alert</text>
+  <text x="400" y="508" font-family="DejaVu Sans, Arial, sans-serif" font-size="22" fill="#ffd9b0" text-anchor="middle">Gladys Assistant</text>
+</svg>
