@@ -2,20 +2,22 @@
 
 Nearby Queensland bushfire alerts: number of alerts and details
 
-## Installation
-
-1. In Gladys, open **Integrations**, then the external integrations store.
-2. Search for **Queensland Bushfire Alert** and click **Install**.
-3. Wait for the container to start: the integration shows up in the list.
-
 ## Configuration
 
-Open the **Configuration** tab of the integration and fill in the requested fields. Each field is explained on the screen. Save: the integration connects and shows its status.
+Fill in the latitude and longitude of the place to watch, the radius in km (default 20), the minimum warning level (Advice, Watch and Act, Emergency Warning) and the refresh interval. No account and no API key: the integration reads the public QFES bushfire alerts feed (cloud). The **Test the alerts feed** button checks the connection.
 
-## Usage
+## Devices
 
-The devices found by the integration show up in Gladys. You can add them to your dashboards and use them in your scenes.
+The **Queensland bushfire alerts** device has three sensors: _Nearby alerts_ (count), _Nearest alert distance_ (km) and _Alert details_ (text summary of the closest alerts).
 
-## Help
+## Scenes and dashboards
 
-A question or a problem? Ask on the [Gladys community forum](https://community.gladysassistant.com) or open an issue on the [GitHub repository](https://github.com/gboulvin/gladys-queensland-bushfire-alert/issues).
+- **Trigger** _New bushfire alert nearby_: fires when an alert enters your radius (alerts already present at startup do not fire). Filter by warning level; variables: `title`, `warning_level`, `distance_km`.
+- **Action** _Refresh bushfire alerts_: reads the feed now; outputs `count` and `nearest_km` (-1 if none).
+- **Widget** _Bushfire alerts_: live count and distance, the nearest alerts and a refresh button.
+
+## Limits
+
+The service covers Queensland, Australia only. This integration is informational: always follow official instructions from QFES and call 000 in an emergency.
+
+Issues: [GitHub](https://github.com/gboulvin/gladys-queensland-bushfire-alert/issues) · [Gladys community](https://community.gladysassistant.com)

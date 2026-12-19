@@ -1,21 +1,23 @@
 # Queensland Bushfire Alert
 
-Integración de Queensland Bushfire Alert para Gladys Assistant.
-
-## Instalación
-
-1. En Gladys, abra **Integraciones** y luego la tienda de integraciones externas.
-2. Busque **Queensland Bushfire Alert** y haga clic en **Instalar**.
-3. Espere a que el contenedor arranque: la integración aparece en la lista.
+Alertas de incendios forestales de Queensland cercanas: número y detalles
 
 ## Configuración
 
-Abra la pestaña **Configuración** de la integración y rellene los campos solicitados. Cada campo se explica directamente en la pantalla. Guarde: la integración se conecta y muestra su estado.
+Indique la latitud y la longitud del lugar a vigilar, el radio en km (20 por defecto), el nivel de alerta mínimo (Aviso, Vigilar y actuar, Alerta de emergencia) y el intervalo de actualización. Sin cuenta ni clave de API: la integración lee el feed público de alertas de incendios del QFES (nube). El botón **Probar el feed de alertas** comprueba la conexión.
 
-## Uso
+## Dispositivos
 
-Los dispositivos encontrados por la integración aparecen en Gladys. Puede añadirlos a sus paneles y usarlos en sus escenas.
+El dispositivo **Queensland bushfire alerts** tiene tres sensores: _Nearby alerts_ (número), _Nearest alert distance_ (km) y _Alert details_ (resumen en texto de las alertas más cercanas).
 
-## Ayuda
+## Escenas y paneles
 
-¿Una pregunta o un problema? Pregunte en el [foro de la comunidad Gladys](https://community.gladysassistant.com) o abra un issue en el [repositorio de GitHub](https://github.com/gboulvin/gladys-queensland-bushfire-alert/issues).
+- **Disparador** _Nueva alerta de incendio cercana_: se activa cuando una alerta entra en su radio (las alertas presentes al arrancar no lo activan). Filtro por nivel; variables: `title`, `warning_level`, `distance_km`.
+- **Acción** _Actualizar alertas de incendios_: lee el feed ahora; salidas `count` y `nearest_km` (-1 si ninguna).
+- **Widget** _Alertas de incendios_: número y distancia en directo, las alertas más cercanas y un botón de actualizar.
+
+## Límites
+
+El servicio solo cubre Queensland (Australia). La integración es informativa: siga siempre las instrucciones oficiales del QFES y llame al 000 en caso de emergencia.
+
+Issues: [GitHub](https://github.com/gboulvin/gladys-queensland-bushfire-alert/issues) · [Gladys community](https://community.gladysassistant.com)

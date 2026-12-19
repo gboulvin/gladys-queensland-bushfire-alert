@@ -13,5 +13,16 @@ the notes of the version's GitHub Release.
 ### Added
 
 - First version of the Queensland Bushfire Alert integration, created from the Gladys JavaScript template.
+- Bushfire alerts device (QFES public feed): number of nearby alerts, distance of the nearest one and a text summary, filtered by radius and minimum warning level.
+- `new_bushfire_alert` scene trigger, `refresh_alerts` scene action, `bushfire_status` dashboard widget and `test_feed` configuration action.
+- Manifest texts and documentation in English, French, German and Spanish; `countries: ["AU"]`, cloud transport.
+
+### Changed
+
+- The SDK is at its latest version (0.16.1).
+
+### Removed
+
+- The template demo devices (weather station, plug, light, switch, motion sensor, camera) and the Open-Meteo example.
 
 [Unreleased]: https://github.com/gboulvin/gladys-queensland-bushfire-alert/commits/main
